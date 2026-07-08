@@ -10,25 +10,37 @@
     {
       "slug": "construction-company-risks-turkey-property-buyers",
       "articleUrl": "https://turkestatelegal.com/articles/construction-company-risks-turkey-property-buyers",
-      "status": "pending_publish",
+      "status": "publish_failed",
+      "reason": "legacy_pending_closed_to_prevent_duplicate_posts",
+      "imageUrl": "https://turkestatelegal.com/social/instagram/construction-company-risks-turkey-property-buyers/post.jpg",
+      "timestamp": "2026-07-08T08:50:00.000Z",
       "preparedAt": "2026-06-29T15:06:22.652Z"
     },
     {
       "slug": "rental-income-legal-issues-foreign-owners-turkey",
       "articleUrl": "https://turkestatelegal.com/articles/rental-income-legal-issues-foreign-owners-turkey",
-      "status": "pending_publish",
+      "status": "publish_failed",
+      "reason": "legacy_pending_closed_to_prevent_duplicate_posts",
+      "imageUrl": "https://turkestatelegal.com/social/instagram/rental-income-legal-issues-foreign-owners-turkey/post.jpg",
+      "timestamp": "2026-07-08T08:50:00.000Z",
       "preparedAt": "2026-06-29T15:17:57.237Z"
     },
     {
       "slug": "turkish-real-estate-lawyer-for-foreigners",
       "articleUrl": "https://turkestatelegal.com/articles/turkish-real-estate-lawyer-for-foreigners",
-      "status": "pending_publish",
+      "status": "publish_failed",
+      "reason": "legacy_pending_closed_to_prevent_duplicate_posts",
+      "imageUrl": "https://turkestatelegal.com/social/instagram/turkish-real-estate-lawyer-for-foreigners/post.jpg",
+      "timestamp": "2026-07-08T08:50:00.000Z",
       "preparedAt": "2026-06-29T16:11:16.223Z"
     },
     {
       "slug": "risks-buying-property-turkey-without-lawyer",
       "articleUrl": "https://turkestatelegal.com/articles/risks-buying-property-turkey-without-lawyer",
-      "status": "pending_publish",
+      "status": "publish_failed",
+      "reason": "legacy_pending_closed_to_prevent_duplicate_posts",
+      "imageUrl": "https://turkestatelegal.com/social/instagram/risks-buying-property-turkey-without-lawyer/post.jpg",
+      "timestamp": "2026-07-08T08:50:00.000Z",
       "preparedAt": "2026-06-29T17:20:51.799Z"
     }
   ]

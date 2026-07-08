@@ -833,6 +833,59 @@ async function publishPreparedInstagram(slug) {
     return { skipped: true, slug, status: "published" };
   }
 
+  if (entry?.status === "publish_failed") {
+    console.log(
+      `Instagram publish already attempted and failed for slug: ${slug}. Skipping to avoid duplicate posts.`
+    );
+    return { skipped: true, slug, status: "publish_failed" };
+  }
+
+  if (entry?.status === "draft_only") {
+    console.log(
+      `Instagram draft-only status for slug: ${slug}. Skipping publish.`
+    );
+    return { skipped: true, slug, status: "draft_only" };
+  }
+
+  // Only allow pending_publish if prepared very recently (same workflow run).
+  // Older pending entries caused daily duplicate Instagram posts when history
+  // "published" status was never committed back to the repo.
+  if (entry?.status === "pending_publish" && entry?.preparedAt) {
+    const preparedMs = Date.parse(entry.preparedAt);
+    const ageMs = Number.isNaN(preparedMs) ? Number.POSITIVE_INFINITY : Date.now() - preparedMs;
+    const THIRTY_MINUTES_MS = 30 * 60 * 1000;
+    if (ageMs > THIRTY_MINUTES_MS) {
+      console.log(
+        `Stale pending_publish for slug: ${slug} (prepared ${entry.preparedAt}). Skipping to avoid duplicate Instagram posts.`
+      );
+      upsertHistoryEntry(history, {
+        ...entry,
+        status: "publish_failed",
+        reason: "stale_pending_publish_skipped",
+        timestamp: new Date().toISOString()
+      });
+      return { skipped: true, slug, status: "publish_failed" };
+    }
+  } else if (entry?.status === "pending_publish") {
+    console.log(
+      `pending_publish without preparedAt for slug: ${slug}. Skipping to avoid duplicate Instagram posts.`
+    );
+    upsertHistoryEntry(history, {
+      ...entry,
+      status: "publish_failed",
+      reason: "stale_pending_publish_skipped",
+      timestamp: new Date().toISOString()
+    });
+    return { skipped: true, slug, status: "publish_failed" };
+  }
+
+  if (entry && entry.status !== "pending_publish") {
+    console.log(
+      `Unexpected Instagram history status "${entry.status}" for slug: ${slug}. Skipping.`
+    );
+    return { skipped: true, slug, status: entry.status };
+  }
+
   const credentials = getCredentials();
   if (!credentials.ready) {
     console.log(
