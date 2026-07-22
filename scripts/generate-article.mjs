@@ -365,17 +365,30 @@ async function callGemini(prompt, options = {}) {
   const model = options.model || DEFAULT_MODEL;
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
+  const generationConfig = options.generationConfig || {
+    temperature: 0.55,
+    maxOutputTokens: 8192,
+    responseMimeType: "application/json"
+  };
+  const searchWanted = process.env.GEMINI_GOOGLE_SEARCH_ENABLED === "true";
+  // Prefer search grounding over JSON mime when enabled.
+  const useSearch = searchWanted && options.forceJson !== true;
+  if (useSearch) {
+    delete generationConfig.responseMimeType;
+  }
+
+  const payload = {
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig
+  };
+  if (useSearch) {
+    payload.tools = [{ google_search: {} }];
+  }
+
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: options.generationConfig || {
-        temperature: 0.55,
-        maxOutputTokens: 8192,
-        responseMimeType: "application/json"
-      }
-    })
+    body: JSON.stringify(payload)
   });
 
   if (!response.ok) {
@@ -384,7 +397,7 @@ async function callGemini(prompt, options = {}) {
   }
 
   const data = await response.json();
-  const text =
+  let text =
     data?.candidates?.[0]?.content?.parts
       ?.map((part) => part.text || "")
       .join("")
@@ -392,6 +405,24 @@ async function callGemini(prompt, options = {}) {
 
   if (!text) {
     throw new Error("Gemini returned an empty response.");
+  }
+
+  if (!wantsJson) {
+    const gm = data?.candidates?.[0]?.groundingMetadata;
+    if (gm?.groundingChunks?.length) {
+      const sources = gm.groundingChunks
+        .map((chunk) => ({
+          title: chunk.web?.title || chunk.retrievedContext?.title || null,
+          url: chunk.web?.uri || chunk.retrievedContext?.uri || null
+        }))
+        .filter((s) => s.url);
+      if (sources.length) {
+        const lines = sources.map(
+          (s, i) => `- [${s.title || `Source ${i + 1}`}](${s.url})`
+        );
+        text = `${text.trim()}\n\n## Sources\n\n${lines.join("\n")}\n`;
+      }
+    }
   }
 
   return text;

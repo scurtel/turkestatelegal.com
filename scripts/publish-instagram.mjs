@@ -523,13 +523,18 @@ async function callGemini(prompt) {
   }
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${DEFAULT_MODEL}:generateContent?key=${apiKey}`;
+  const payload = {
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: { temperature: 0.5, maxOutputTokens: 1024 }
+  };
+  if (process.env.GEMINI_GOOGLE_SEARCH_ENABLED === "true") {
+    payload.tools = [{ google_search: {} }];
+  }
+
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.5, maxOutputTokens: 1024 }
-    })
+    body: JSON.stringify(payload)
   });
 
   if (!response.ok) {
