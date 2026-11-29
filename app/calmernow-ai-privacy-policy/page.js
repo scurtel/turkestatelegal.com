@@ -29,7 +29,7 @@ export default function CalmerNowPrivacyPolicyPage() {
         <a href="https://calmernow-backend.onrender.com">
           https://calmernow-backend.onrender.com
         </a>
-        , hosted on Render. The backend is not hosted on Google Cloud Run.
+        , hosted on Render.
       </p>
 
       <h2>2. Account and sign-in</h2>
