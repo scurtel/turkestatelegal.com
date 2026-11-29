@@ -14,10 +14,39 @@ export default function CalmerNowAccountDeletionPage() {
         request deletion of their account and associated personal data.
       </p>
 
+      <h2>Delete the account in the app</h2>
+      <ol>
+        <li>Open CalmerNow AI and sign in with the same Google account.</li>
+        <li>Open Settings.</li>
+        <li>Choose Delete account and confirm.</li>
+      </ol>
+      <p>
+        This deletes the CalmerNow profile, mood entries, focus sessions, daily
+        tasks, notification preferences, and AI usage stored for that account,
+        and removes the Firebase sign-in user for this app. Data stored only
+        on that phone is cleared on the phone you use.
+      </p>
+
+      <h2>This does not cancel Google Play</h2>
+      <p>
+        Deleting the CalmerNow account does not cancel or refund a Google Play
+        subscription. The subscription keeps renewing until you cancel it.
+      </p>
+      <p>To cancel the subscription:</p>
+      <ol>
+        <li>Open the Google Play app.</li>
+        <li>Tap your profile, then Payments and subscriptions.</li>
+        <li>Open Subscriptions, select CalmerNow AI, and tap Cancel subscription.</li>
+      </ol>
+      <p>
+        Google can keep the purchase record for tax and fraud checks. RevenueCat
+        can keep the purchase record needed to recognize a subscription you did
+        not cancel. That record is not a copy of your mood or journal text.
+      </p>
+
       <h2>How to request account deletion</h2>
       <p>
-        To request deletion of your CalmerNow AI account and associated data,
-        please send an email to:
+        If you cannot use the app, send an email to:
       </p>
       <p>
         <a href="mailto:yigit.cilli@gmail.com">yigit.cilli@gmail.com</a>

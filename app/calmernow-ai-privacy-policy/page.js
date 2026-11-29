@@ -9,191 +9,131 @@ export default function CalmerNowPrivacyPolicyPage() {
     <section className="section-space">
       <h1>Privacy Policy - CalmerNow AI</h1>
       <p>
-        <strong>Last updated: May 5, 2026</strong>
+        <strong>Last updated: 29 November 2026</strong>
       </p>
 
       <p>
-        This Privacy Policy applies to the CalmerNow AI mobile application,
-        package name com.calmernow.app, published on Google Play. This page is
-        hosted on turkestatelegal.com temporarily for publication and compliance
-        purposes.
+        This Privacy Policy applies to the CalmerNow AI Android app, package
+        name com.calmernow.app, published on Google Play. It describes that
+        Android app. It does not describe a different product.
       </p>
 
-      <h2>1. Introduction</h2>
+      <h2>1. Who we are</h2>
       <p>
-        CalmerNow AI (&quot;CalmerNow,&quot; &quot;we,&quot; &quot;us,&quot; or
-        &quot;our&quot;) is an Android application designed to provide
-        wellness-focused tools such as guided breathing, grounding exercises,
-        calm sounds, daily calm habits, breathing history, AI Calmer, and AI
-        Reframe. We may support iOS and web platforms in the future.
+        CalmerNow AI is a wellness app with breathing, grounding, sounds, habits,
+        and optional AI reflection. It is not medical care, psychotherapy, a
+        diagnosis, or emergency help.
       </p>
       <p>
-        This Privacy Policy explains what information we collect, how we use it,
-        when it may be shared with service providers, and what choices you have.
-        By using the app, you agree to the practices described in this policy.
-      </p>
-
-      <h2>2. Information We Collect</h2>
-      <p>Depending on how you use CalmerNow AI, we may collect:</p>
-      <p>
-        <strong>Account and authentication data:</strong> sign-in identifiers and
-        basic profile/account information provided through Firebase
-        Authentication and Google Sign-In.
-      </p>
-      <p>
-        <strong>User-provided content:</strong> text you enter in AI features
-        (such as AI Calmer and AI Reframe), feedback, and support messages.
-      </p>
-      <p>
-        <strong>Usage and app data:</strong> interactions with app features,
-        breathing history, daily habit activity, settings, preferences, and
-        usage limits.
-      </p>
-      <p>
-        <strong>Subscription and purchase data:</strong> subscription status,
-        entitlement status, and transaction-related metadata from Google Play
-        Billing and/or RevenueCat (if enabled). We do not receive your full
-        payment card details.
-      </p>
-      <p>
-        <strong>Technical and diagnostic data:</strong> device/app information,
-        crash logs, error reports, and performance diagnostics (if diagnostics
-        services are used).
+        The app backend is{" "}
+        <a href="https://calmernow-backend.onrender.com">
+          https://calmernow-backend.onrender.com
+        </a>
+        , hosted on Render. The backend is not hosted on Google Cloud Run.
       </p>
 
-      <h2>3. How We Use Information</h2>
-      <p>We use collected information to:</p>
+      <h2>2. Account and sign-in</h2>
       <p>
-        - provide, operate, and maintain app features;
-        <br />- authenticate users and secure accounts;
-        <br />- process AI requests and return calming/reframing responses;
-        <br />- manage subscriptions, access rights, and usage limits;
-        <br />- store and show breathing history and preferences;
-        <br />- monitor reliability, diagnose issues, and improve app
-        performance;
-        <br />- communicate service updates, policy changes, and support
-        responses;
-        <br />- comply with legal obligations and enforce our terms.
+        Signed-in features use Firebase Authentication in the Firebase project
+        calmernow. You can sign in with Google or Apple. Firebase may process
+        the account identifier, email address, and display name supplied by
+        that provider.
+      </p>
+      <p>
+        When you are signed in, the backend can store your profile, mood
+        entries, focus sessions, daily tasks, and notification preferences.
+        Those records are used to provide the feature you used.
       </p>
 
-      <h2>4. AI Processing Notice</h2>
+      <h2>3. AI features</h2>
       <p>
-        When you use AI features, text you enter may be sent to our backend
-        (hosted on Google Cloud Run) and processed through third-party AI
-        infrastructure, including the Google Gemini API, to generate responses.
-      </p>
-      <p>
-        Please do not enter emergency, medical, or highly sensitive personal
-        information into AI features. AI output may be incomplete or inaccurate
-        and should be used for general wellness support only.
+        When you use an AI feature, the text you submit is sent to the Render
+        backend and then to the Google Gemini API so a reply can be generated.
+        On 29 November 2026 the production service reported the model name
+        gemini-2.5-flash. The backend stores a daily usage count for the
+        signed-in account. Do not submit someone else&apos;s private
+        information, and do not rely on a reply for a health decision.
       </p>
 
-      <h2>5. Authentication and Account Data</h2>
+      <h2>4. Purchases</h2>
       <p>
-        CalmerNow AI may use Firebase Authentication and Google Sign-In to
-        create and manage accounts. Authentication providers may process your
-        sign-in data according to their own privacy terms. We use authentication
-        data to identify your account, secure access, and support core app
-        functionality.
+        Google Play bills subscriptions. The monthly product is
+        calmernow_monthly with base plan monthly. The yearly product is
+        calmernow_yearly with base plan annual. An earlier one-time product,
+        com.calmernow.app.premium.lifetime1, remains a premium purchase for the
+        Google account that bought it. The app does not collect your card
+        number.
+      </p>
+      <p>
+        The Firebase user id is shared with RevenueCat so a purchase can be
+        restored to the same account. RevenueCat receives purchase and
+        entitlement records. It does not receive your mood text, journal, or
+        AI conversation.
       </p>
 
-      <h2>6. Purchases and Subscriptions</h2>
+      <h2>5. Analytics</h2>
       <p>
-        CalmerNow AI may offer paid features or subscriptions through Google
-        Play Billing and/or RevenueCat (if enabled). Purchase transactions are
-        handled by the relevant billing provider. We may store subscription
-        status and entitlement information to enable or limit access to premium
-        features.
+        Version 1.53.3 of the Android app uses Firebase Analytics. It can send
+        an app-open event, a sign-up event with the method google or apple, a
+        paywall view, a purchase start marked monthly or yearly, and one
+        verified production purchase with the product id, base plan, price, and
+        currency.
+      </p>
+      <p>
+        That purchase event is sent only after RevenueCat reports a production
+        purchase with a store transaction id. Sandbox and license-test
+        purchases are not sent. Restoring purchases is not sent as a sale. The
+        same store transaction is not sent twice.
+      </p>
+      <p>
+        Analytics does not receive mood text, journal entries, AI chats, health
+        notes, or your card number. Version 1.53.3 does not collect the
+        advertising identifier, and ad personalization signals are off. This
+        version does not include an ad SDK and does not use Crashlytics.
+      </p>
+      <p>
+        The store version 1.53.0 does not include these Analytics events. They
+        begin with version 1.53.3.
       </p>
 
-      <h2>7. Third-Party Services</h2>
-      <p>We may rely on third-party services to operate the app, including:</p>
+      <h2>6. Account deletion</h2>
       <p>
-        - Google Firebase / Firebase Authentication
-        <br />- Google Cloud Run
-        <br />- Google Gemini API
-        <br />- Google Play Billing
-        <br />- RevenueCat (if subscriptions are enabled)
-        <br />- Google Play Services
-        <br />- Crash/diagnostics services (if used)
+        You can delete the account in the app: Settings, Delete account, then
+        confirm with Google. You can also ask at{" "}
+        <a href="https://turkestatelegal.com/calmernow-ai-account-deletion/">
+          the account deletion page
+        </a>
+        .
       </p>
       <p>
-        These providers may process data on our behalf for infrastructure,
-        authentication, AI processing, billing, analytics, diagnostics, and
-        service reliability.
-      </p>
-
-      <h2>8. Data Retention</h2>
-      <p>
-        We retain data for as long as reasonably necessary to provide services,
-        maintain account functionality, comply with legal obligations, resolve
-        disputes, and enforce agreements. Retention periods may vary by data
-        type (for example, account data, subscription status, logs, and
-        diagnostics).
-      </p>
-      <p>
-        When data is no longer needed, we will delete or de-identify it where
-        reasonably feasible.
+        Deletion removes the CalmerNow profile, mood entries, focus sessions,
+        daily tasks, notification preferences, and AI usage stored for that
+        account, and removes the Firebase sign-in user for this app. It does
+        not cancel or refund a Google Play subscription. Cancel renewal in the
+        Google Play app under Payments and subscriptions, then the CalmerNow AI
+        subscription. Google can keep purchase records for tax and fraud
+        checks. RevenueCat can keep the purchase record needed to recognize a
+        subscription you did not cancel. That record is not a copy of your
+        mood or journal text.
       </p>
 
-      <h2>9. Security</h2>
+      <h2>7. Children</h2>
       <p>
-        We use reasonable technical and organizational safeguards designed to
-        protect personal information, including secure transport and controlled
-        access practices. However, no system can be guaranteed to be 100%
-        secure, and we cannot guarantee absolute security of data transmitted or
-        stored through the app.
+        CalmerNow AI is not directed to children under 13. We do not knowingly
+        collect personal information from children under 13. Contact us if you
+        believe a child has provided personal information.
       </p>
 
-      <h2>10. Children&apos;s Privacy</h2>
+      <h2>8. Contact</h2>
       <p>
-        CalmerNow AI is not directed to children under the age required by
-        applicable law to provide valid consent. We do not knowingly collect
-        personal information from children in violation of applicable law. If
-        you believe a child has provided information improperly, please contact
-        us so we can review and take appropriate action.
+        Questions about this policy:{" "}
+        <a href="mailto:yigit.cilli@gmail.com">yigit.cilli@gmail.com</a>. This
+        is the support address on the Google Play listing. The terms are at{" "}
+        <a href="https://turkestatelegal.com/calmernow-ai-terms/">
+          CalmerNow AI Terms of Service
+        </a>
+        .
       </p>
-
-      <h2>11. User Rights and Choices</h2>
-      <p>
-        Depending on your location, you may have rights to access, correct,
-        delete, or restrict certain personal data, and to object to certain
-        processing. You may also request account-related assistance or data
-        deletion by contacting us.
-      </p>
-      <p>
-        You can also control certain data through app/device settings, uninstall
-        the app, or stop using AI features at any time.
-      </p>
-
-      <h2>12. Medical and Emergency Disclaimer</h2>
-      <p>
-        CalmerNow AI provides general wellness and self-regulation support only.
-        It is not medical advice, not therapy, not diagnosis, and not emergency
-        support. Do not rely on this app for clinical, psychiatric, or crisis
-        intervention decisions.
-      </p>
-      <p>
-        If you are in immediate danger, experiencing a crisis, or may harm
-        yourself or others, contact local emergency services immediately and seek
-        help from a qualified healthcare or mental health professional.
-      </p>
-
-      <h2>13. Changes to This Privacy Policy</h2>
-      <p>
-        We may update this Privacy Policy from time to time to reflect
-        operational, legal, or regulatory changes. Updated versions will be
-        posted on this page with a revised &quot;Last updated&quot; date.
-        Continued use of the app after updates may constitute acceptance of the
-        revised policy.
-      </p>
-
-      <h2>14. Contact Us</h2>
-      <p>
-        If you have questions, requests, or concerns about this Privacy Policy
-        or data practices, contact us at:
-      </p>
-      <p>support@calmernow.com</p>
     </section>
   );
 }

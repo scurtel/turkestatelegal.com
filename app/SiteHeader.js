@@ -60,6 +60,9 @@ export default function SiteHeader() {
           <Link href="/calmernow-ai-privacy-policy" onClick={closeMenu}>
             Privacy Policy
           </Link>
+          <Link href="/calmernow-ai-terms" onClick={closeMenu}>
+            Terms
+          </Link>
         </nav>
       </div>
     </header>

@@ -87,6 +87,14 @@ export default function RootLayout({ children }) {
               <p>
                 <Link href="/calmernow-ai-privacy-policy">Privacy Policy</Link>
               </p>
+              <p>
+                <Link href="/calmernow-ai-terms">Terms of Service</Link>
+              </p>
+              <p>
+                <Link href="/calmernow-ai-account-deletion">
+                  Delete CalmerNow account
+                </Link>
+              </p>
             </section>
 
             <section>
